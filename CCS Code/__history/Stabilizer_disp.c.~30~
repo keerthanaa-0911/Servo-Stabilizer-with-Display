@@ -1,0 +1,175 @@
+#include<16F886.h>
+#device ADC = 10
+#fuses HS, Protect
+#use delay(clock=20000000)
+
+#define LCD_RS_PIN PIN_C2
+#define LCD_RW_PIN PIN_C0  //A3, A4, A5 Unused Pins
+#define LCD_ENABLE_PIN PIN_C3
+#define LCD_DATA4 PIN_C4
+#define LCD_DATA5 PIN_C5
+#define LCD_DATA6 PIN_C6
+#define LCD_DATA7 PIN_C7
+
+#include<lcd.c>
+
+/* void beep()
+{
+   output_high(PIN_C3);
+   delay_ms(3000);
+   output_low(PIN_C3);
+   delay_ms(3000);
+}    */
+
+int16 low_cutoff, high_cutoff;
+unsigned int volt_set;
+int resolution, ct_amps_set;
+float volt_out, ct_amps;
+unsigned int16 high_dlytmr, low_dlytmr, ct_dlytmr;
+
+int16 analog_read(int channel)
+{
+   set_adc_channel(channel);
+   int16 val = read_adc();
+   return val; 
+}
+
+void menu()
+{
+   lcd_gotoxy(1,1);
+   lcd_putc("\f1. OUTPUT VOLT");
+   lcd_gotoxy(1,2);
+   lcd_putc("ENTER SETUP?");
+   delay_ms(2000);
+   if(PIN_C0==1)
+   {
+      do{
+         lcd_gotoxy(1,1);
+         lcd_putc("\fCURRENT VALUE: %u", volt_set);
+         lcd_gotoxy(1,2);
+         lcd_putc("SET VALUE: %u", volt_set);
+         if(PIN_C1==0)
+         {
+            volt_set++;
+         }
+         lcd_gotoxy(1,2);
+         lcd_putc("SET VALUE: %u", volt_set);
+         delay(2000);
+      }while(PIN_C1==0);
+      
+   }
+   
+}
+
+
+void main()
+{
+   int16 adc_in, adc_out, adc_ct;
+   low_cutoff = 170; 
+   high_cutoff = 260;
+   volt_set = 230;
+   resolution = 5;
+   ct_amps_set = 10;
+   float value_in, value_out, volt_in, value_ct;
+   high_dlytmr = 3000;
+   low_dlytmr=3000; 
+   ct_dlytmr=3000;
+   
+   setup_adc(ADC_CLOCK_INTERNAL);
+   setup_adc_ports(sAN0 | sAN1 | sAN2);
+   delay_us(20);
+   lcd_init();
+   delay_ms(50);
+   lcd_putc("STARTING");
+   
+   while(1)
+   {
+      delay_ms(1000);
+      set_adc_channel(0);
+      delay_us(20);
+      adc_in = analog_read(0);
+      value_in = (adc_in*5)/1023.0;
+      volt_in = value_in*230;
+      
+      set_adc_channel(1);
+      delay_us(20);
+      adc_out = analog_read(1);
+      value_out = (adc_out*5)/1023.0;
+      volt_out = value_out*230;
+      
+      set_adc_channel(2);
+      delay_us(20);
+      adc_ct = analog_read(2);
+      value_ct = (adc_ct*5)/1023.0;
+      ct_amps = value_ct*230;
+      
+      lcd_gotoxy(1,1);
+      printf(lcd_putc, "\fVOLT IN: %.2f", volt_in);
+      lcd_gotoxy(1,2);
+      printf(lcd_putc, "VOLT OUT: %.2f", volt_out);
+      
+      
+      
+      //LOW OR HIGH CUTOFF
+      
+      if(volt_out<low_cutoff || volt_out>high_cutoff)
+      {
+         if(volt_out<low_cutoff)
+         {
+            delay_ms(low_dlytmr);
+            adc_out = analog_read(1);
+            volt_out = ((adc_out*5)/1023.0)*230;
+            if(volt_out<low_cutoff)
+            {
+               output_low(PIN_B1);
+               lcd_putc("\fLOW VOLTAGE");
+               //beep();
+            }
+         }
+         else if(volt_out>high_cutoff)
+         {
+            delay_ms(high_dlytmr);
+            adc_out = analog_read(1);
+            if(volt_out>high_cutoff)
+            {
+               output_low(PIN_B1);
+               lcd_putc("\fHIGH VOLTAGE");
+               //beep();
+            }
+         }
+         else
+         {
+            output_high(PIN_B1);
+         }
+      }
+      
+      // CT - CUTOFF
+      
+      /* if(ct_amps>ct_amps_set)
+      {
+         delay_ms(ct_dlytmr);
+         if(ct_amps>ct_amps_set)
+         {
+            output_low(PIN_B1);
+            lcd_putc("\fOVERLOAD");
+            //beep();
+         }
+      }  */
+      
+      // LEFT-RIGHT MOVEMENT
+      
+      if(volt_out<=volt_set-resolution)
+      {
+         output_high(PIN_B0);   
+      }
+      else if(volt_out>volt_set+resolution)
+      {
+         output_high(PIN_B2);
+      }
+      else if(volt_out>volt_set-resolution && volt_out<=volt_set+resolution)
+      {
+         output_low(PIN_B0);
+         output_low(PIN_B2);
+      }   
+   }
+}

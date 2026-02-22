@@ -1,0 +1,8 @@
+>>> Warning 203 "Stabilizer_disp.c" Line 482(1,1): Condition always TRUE
+>>> Warning 202 "Stabilizer_disp.c" Line 27(52,67): Variable never used:   switch_on_timer
+>>> Warning 202 "Stabilizer_disp.c" Line 459(27,33): Variable never used:   adc_ct
+>>> Warning 202 "Stabilizer_disp.c" Line 460(31,39): Variable never used:   value_ct
+>>> Warning 202 "Stabilizer_disp.c" Line 460(60,67): Variable never used:   ct_amps
+      Memory usage:   ROM=57%      RAM=18% - 24%
+      0 Errors,  5 Warnings.
+Build Successful.

@@ -1,0 +1,234 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004-005 @WRITE_PROGRAM_MEMORY8.P2
+015     CCP_1_LOW
+015     CCP_1
+016     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_LOW
+01C     CCP_2_HIGH
+020     @TRIS_C
+021-022 low_cutoff
+023-024 high_cutoff
+025     volt_set
+026     regulation
+027     ct_amps_set
+028     switch_on_min
+029     high_delay_sec
+02A     low_delay_sec
+02B     ct_delay_sec
+02C-02F high_dlytmr
+030-033 low_dlytmr
+034-037 ct_dlytmr
+038-03B switch_on_timer
+03C-03D MAIN.adc_in
+03E-03F MAIN.adc_out
+040-041 MAIN.adc_ct
+042-045 MAIN.value_in
+046-049 MAIN.value_out
+04A-04D MAIN.value_ct
+04E-051 MAIN.volt_in
+052-055 MAIN.volt_out
+056-059 MAIN.ct_amps
+05A-05B @MUL1616.P1
+05A-05D @FLT.P2
+05A     @PSTRINGCN7_638.P3
+05A-05B @PRINTF_LD_638.P4
+05A     analog_read.channel
+05A     @PRINTF_U_638.P1
+05A-05D @PRINTF_L32D_638FPFPF.P2
+05A     lcd_init.i
+05A     menu.@SCRATCH1
+05A     @PSTRINGC7_638.@SCRATCH1
+05A     MAIN.@SCRATCH1
+05B-05E lcd_init.LCD_INIT_STRING
+05B     @PRINTF_U_638.P1
+05B-05C analog_read.val
+05B     @PSTRINGC7_638.@SCRATCH2
+05B     @PSTRINGCN7_638.@SCRATCH1
+05B     MAIN.@SCRATCH2
+05C-05D @ITOF.P1
+05C     @DIV88.P2
+05C-05F @DIVFF.P3
+05C-05D @MUL1616.P4
+05C     @PSTRINGC7_638.@SCRATCH3
+05C     @PSTRINGCN7_638.@SCRATCH2
+05C     @PRINTF_LD_638.@SCRATCH1
+05C     MAIN.@SCRATCH3
+05D     @DIV88.P1
+05D     @PSTRINGC7_638.@SCRATCH4
+05D     @PSTRINGCN7_638.@SCRATCH3
+05D     @PRINTF_LD_638.@SCRATCH2
+05D     MAIN.@SCRATCH4
+05E-061 @FLT.P1
+05E     @PRINTF_L32D_638FPFPF.P2
+05E     @PSTRINGCN7_638.@SCRATCH4
+05E     @DIV88.@SCRATCH1
+05E     @PRINTF_LD_638.@SCRATCH3
+05E     @MUL1616.@SCRATCH1
+05F     lcd_init.@SCRATCH1
+05F     @PRINTF_LD_638.@SCRATCH4
+05F     @PRINTF_L32D_638FPFPF.@SCRATCH1
+060-063 @DIVFF.P1
+060     @PRINTF_LD_638.@SCRATCH5
+060     @PRINTF_L32D_638FPFPF.@SCRATCH2
+061     @PRINTF_LD_638.@SCRATCH6
+061     @PRINTF_L32D_638FPFPF.@SCRATCH3
+062     @PRINTF_LD_638.@SCRATCH7
+062     @PRINTF_L32D_638FPFPF.@SCRATCH4
+062     @FLT.@SCRATCH1
+063     @PRINTF_L32D_638FPFPF.@SCRATCH5
+063     @FLT.@SCRATCH2
+064     @DIVFF.@SCRATCH1
+064     @PRINTF_L32D_638FPFPF.@SCRATCH6
+065     @DIVFF.@SCRATCH2
+065     @PRINTF_L32D_638FPFPF.@SCRATCH7
+066     @DIVFF.@SCRATCH3
+066     @PRINTF_L32D_638FPFPF.@SCRATCH8
+067-06A @FTOSD.P1
+067-06A @MULFF.P2
+067     lcd_putc.c
+067-06A @DIV3232.P1
+067     @DIVFF.@SCRATCH4
+068     @delay_ms1.P1
+068     lcd_gotoxy.x
+068     @DIVFF.@SCRATCH5
+069     lcd_gotoxy.y
+069     @DIVFF.@SCRATCH6
+06A     lcd_gotoxy.address
+06B-06E @DIV3232.P1
+06B-06E @MULFF.P2
+06B     lcd_gotoxy.@SCRATCH1
+06B     @FTOSD.@SCRATCH1
+06C     lcd_send_byte.address
+06D     lcd_send_byte.n
+06E     lcd_read_byte.low
+06E     lcd_send_byte.@SCRATCH1
+06F     lcd_send_nibble.n
+06F     lcd_read_byte.high
+06F     @MULFF.@SCRATCH1
+06F     @DIV3232.@SCRATCH1
+070     lcd_read_nibble.n
+070     lcd_read_byte.@SCRATCH1
+070     @MULFF.@SCRATCH2
+070     @DIV3232.@SCRATCH2
+071     lcd_read_nibble.@SCRATCH1
+071     @MULFF.@SCRATCH3
+071     @DIV3232.@SCRATCH3
+072     @MULFF.@SCRATCH4
+072     @DIV3232.@SCRATCH4
+073     @MULFF.@SCRATCH5
+073     @DIV3232.@SCRATCH5
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const670.call
+00000C  @const672.call
+000015  @const673.call
+00001E  @const682.call
+000027  @const683.call
+00002E  @const684.call
+000035  @const685.call
+00003D  @const686.call
+000045  @const687.call
+00004B  @const688.call
+000052  @const689.call
+00005B  @const690.call
+000063  @const691.call
+00006A  @const692.call
+000071  @const693.call
+00007A  @const696.call
+000083  @const697.call
+00008B  @const698.call
+000092  @const699.call
+00009B  @const700.call
+0000A4  @const701.call
+0000AE  @const702.call
+0000B5  @const703.call
+0000C1  @const704.call
+0000CB  @const705.call
+0000D6  @const706.call
+0000DD  @const707.call
+0000E9  @const708.call
+0000F3  @const709.call
+0000FD  @const710.call
+000104  @const711.call
+000110  @const715.call
+00011A  @const716.call
+000124  @const717.call
+00012B  @const718.call
+000137  @const719.call
+000141  @const732.call
+000146  @const741.call
+00014E  @const750.call
+000156  @const754.call
+00015D  @const755.call
+000164  @const756.call
+00016E  @const757.call
+000178  @const758.call
+00017D  @MUL1616
+000192  @delay_ms1
+0001A6  lcd_send_nibble
+0001E2  lcd_read_nibble
+00021B  lcd_send_byte
+00022B  lcd_read_byte
+00029D  lcd_init
+0002FF  lcd_gotoxy
+000311  lcd_putc
+00033D  @PSTRINGC7_638
+000393  analog_read
+0003AA  @ITOF
+0003C7  @DIVFF
+000491  @MULFF
+000506  @PSTRINGCN7_638
+00055D  @DIV3232
+0005AC  @PRINTF_L32D_638FPFPF
+0005D3  @FTOSD
+00068C  @FLT
+0006CB  @DIV88
+0006E0  @PRINTF_U_638
+000715  @PRINTF_LD_638
+000800  menu
+001000  MAIN
+001000  @cinit1
+001014  @cinit2
+
+Project Directory:
+    C:\Users\admin\Desktop\Projects\CCS Codes\Stabilizer Display\
+
+Project Files:
+    Stabilizer_disp.c                                       [13-Jan-26 15:56  CRC=B767CC05]
+    ..\..\..\..\..\..\Program Files (x86)\PICC\Devices\16F886.h [12-Nov-13 14:35  CRC=E3D32390]
+    ..\..\..\..\..\..\Program Files (x86)\PICC\Drivers\lcd.c [19-Sep-13 15:38  CRC=D1A6378A]
+
+Source signature=3E875EA9
+
+Units:
+    Stabilizer_disp (main)
+
+Compiler Settings:
+    Processor:      PIC16F886
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   Stabilizer_disp.xsym
+    Errors:      Stabilizer_disp.err
+    Ext Symbols: Stabilizer_disp.esym
+    INHX8:       Stabilizer_disp.hex
+    Symbols:     Stabilizer_disp.sym
+    List:        Stabilizer_disp.lst
+    Debug/COFF:  Stabilizer_disp.cof
+    Project:     Stabilizer_disp.ccspjt
+    Call Tree:   Stabilizer_disp.tre
+    Statistics:  Stabilizer_disp.STA
